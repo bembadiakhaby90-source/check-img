@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Processor</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <span class="logo">&#9632; ImageProcessor</span>
+      <p class="tagline">White background · Equal padding · 2000 px longest edge · Shopee / Lazada / Amazon ready</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── Input card ─────────────────────────────────────────── -->
+    <section class="card" id="input-card">
+      <h2>Process an Image</h2>
+      <p class="hint">
+        Paste <kbd>Ctrl+V</kbd>, drag &amp; drop, or click to choose a file.
+      </p>
+
+      <form id="process-form" novalidate>
+
+        <!-- Drop / paste zone -->
+        <div id="drop-zone" tabindex="0" role="button" aria-label="Image upload area">
+          <div id="drop-icon">&#128444;</div>
+          <p id="drop-label">Click, drag &amp; drop, or paste an image here</p>
+          <input type="file" id="file-input" accept="image/*" hidden />
+          <img id="preview-img" alt="Preview" hidden />
+          <span id="preview-name"></span>
+        </div>
+
+        <!-- Options row -->
+        <div class="options-grid">
+
+          <!-- Output format -->
+          <div class="option-group">
+            <label for="format">Output format</label>
+            <select id="format" name="format">
+              <option value="JPEG" selected>JPEG (smaller)</option>
+              <option value="PNG">PNG (lossless)</option>
+            </select>
+          </div>
+
+          <!-- Logo corner -->
+          <div class="option-group">
+            <label for="logo-corner">Logo position</label>
+            <select id="logo-corner" name="logo_corner">
+              <option value="bottom-right" selected>Bottom-right</option>
+              <option value="bottom-left">Bottom-left</option>
+              <option value="top-right">Top-right</option>
+              <option value="top-left">Top-left</option>
+            </select>
+          </div>
+
+          <!-- Remove background toggle -->
+          <div class="option-group option-group--toggle">
+            <label class="toggle-label" for="remove-bg">
+              <input type="checkbox" id="remove-bg" name="remove_bg" />
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              <span>Remove background <span class="badge">AI</span></span>
+            </label>
+            <p class="option-hint">
+              Dùng U2-Net + alpha matting để viền tự nhiên hơn.
+            </p>
+          </div>
+
+          <!-- Logo URL — spans full width -->
+          <div class="option-group option-group--full">
+            <label for="logo-url">Logo URL <span class="opt-tag">tuỳ chọn</span></label>
+            <input
+              type="url"
+              id="logo-url"
+              name="logo_url"
+              placeholder="https://example.com/logo.png  (để trống nếu dùng file logo.png cục bộ)"
+              autocomplete="off"
+            />
+            <p class="option-hint">Nhập link ảnh logo (PNG có nền trong suốt tốt nhất). Nếu để trống, hệ thống dùng file <code>logo.png</code> trong thư mục dự án.</p>
+          </div>
+
+        </div><!-- /.options-grid -->
+
+        <button type="submit" id="submit-btn" disabled>
+          <span class="btn-text">Process Image</span>
+          <span class="btn-spinner" aria-hidden="true"></span>
+        </button>
+
+      </form>
+    </section>
+
+    <!-- ── Error banner ───────────────────────────────────────── -->
+    <div class="banner banner--error" id="error-banner" role="alert" hidden>
+      <strong>Error:</strong> <span id="error-message"></span>
+    </div>
+
+    <!-- ── Result card ────────────────────────────────────────── -->
+    <section class="card" id="result-card" hidden>
+      <h2>Processed Result</h2>
+      <div class="result-meta" id="result-meta"></div>
+
+      <div class="image-frame">
+        <img id="result-img" src="" alt="Processed image" />
+      </div>
+
+      <!-- Link copy box -->
+      <div class="link-box" id="link-box">
+        <input type="text" id="link-input" readonly />
+        <button id="copy-btn" type="button">Copy Link</button>
+      </div>
+
+      <div class="result-actions">
+        <a id="download-btn" href="#" download="processed-image">&#8595; Download</a>
+        <button id="reset-btn" class="btn-secondary" type="button">Process Another</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Built with Flask &amp; Pillow — outputs 2000 &times; 2000 px · Shopee / Lazada / Amazon standard</p>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
